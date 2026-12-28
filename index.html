@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090b10">
+  <meta name="description" content="AirDesk — беспроводной экран и управление Windows-ПК с планшета или телефона по Wi-Fi.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <title>AirDesk — твой экран, без проводов</title>
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="AirDesk — главная"><span class="brand-mark"><i></i><i></i><i></i><i></i></span><span>AirDesk</span></a>
+    <nav class="nav-links"><a href="#how">Как работает</a><a href="#features">Возможности</a><a href="#compatibility">Совместимость</a></nav>
+    <a class="top-download" href="https://github.com/Nyawkz/AirDesk-Host/releases/latest" target="_blank" rel="noreferrer">Скачать Host <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> LOCAL NETWORK DISPLAY</div>
+        <h1>Твой второй экран.<br><em>Без проводов.</em></h1>
+        <p class="hero-lead">Преврати планшет или телефон в беспроводной дисплей для Windows. Передавай изображение и управляй компьютером через одну Wi-Fi сеть.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#connect">Подключить устройство <span>→</span></a><a class="button button-quiet" href="#how">Как это работает</a></div>
+        <div class="hero-meta"><span><b></b> Без облачной передачи видео</span><span>Открытый исходный код</span></div>
+      </div>
+      <div class="device-scene" aria-label="Иллюстрация рабочего стола на планшете">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="laptop"><div class="laptop-screen"><div class="screen-top"><span>● ● ●</span><span>AirDesk / Desktop</span></div><div class="screen-content"><div class="screen-sidebar"><i></i><i></i><i></i><i></i></div><div class="screen-main"><div class="chart-label">WORKSPACE OVERVIEW</div><div class="chart"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="screen-cards"><i></i><i></i><i></i></div></div></div></div><div class="laptop-base"></div></div>
+        <div class="tablet"><div class="tablet-camera"></div><div class="tablet-screen"><div class="tablet-bar"><span>AirDesk</span><span class="live-dot">● LIVE</span></div><div class="tablet-art"><div class="art-glow"></div><div class="art-window"><div class="art-window-head"></div><div class="art-lines"><i></i><i></i><i></i><i></i></div></div><div class="art-window second"><div class="art-window-head"></div><div class="art-lines"><i></i><i></i><i></i></div></div></div><div class="tablet-footer"><span>1920 × 1200</span><span>60 FPS target</span></div></div></div>
+        <div class="float-tag tag-wifi"><span>⌁</span> Local Wi-Fi</div><div class="float-tag tag-latency"><span>↯</span> Direct connection</div>
+      </div>
+    </section>
+
+    <section class="connect-section" id="connect">
+      <div class="section-kicker">НАЧАТЬ РАБОТУ</div>
+      <div class="section-heading"><h2>Какое устройство<br>ты используешь?</h2><p>Выбери роль. AirDesk подскажет, что делать дальше.</p></div>
+      <div class="role-grid">
+        <button class="role-card selected" data-role="receiver">
+          <span class="role-icon">▣</span><span class="role-title">Получатель</span><span class="role-desc">Планшет или телефон — показывать экран ПК и отправлять управление.</span><span class="role-arrow">→</span>
+        </button>
+        <button class="role-card" data-role="sender">
+          <span class="role-icon">▤</span><span class="role-title">Отправитель</span><span class="role-desc">Windows-ПК — передавать изображение на другое устройство.</span><span class="role-arrow">→</span>
+        </button>
+      </div>
+      <div class="setup-panel" id="setupPanel">
+        <div class="setup-panel-head"><div><span class="step-label">ШАГ 01</span><h3>Подготовь Windows-ПК</h3></div><span class="status-pill status-neutral"><i></i> Host не подключён</span></div>
+        <p id="setupDescription">Чтобы принять изображение, установи AirDesk Host на Windows-ПК. Он захватывает экран и создаёт локальное подключение.</p>
+        <div class="setup-actions"><a class="button button-primary" href="https://github.com/Nyawkz/AirDesk-Host/releases/latest" target="_blank" rel="noreferrer">Открыть релизы Host <span>↗</span></a><button class="button button-quiet" id="showSteps">Инструкция по подключению</button></div>
+        <div class="steps hidden" id="steps">
+          <div class="step"><b>1</b><span><strong>Установи и запусти Host</strong><small>На Windows-ПК, который будет отправлять изображение.</small></span></div>
+          <div class="step"><b>2</b><span><strong>Подключи устройства к одной Wi-Fi сети</strong><small>Для лучшего результата используй диапазон 5 ГГц или Wi-Fi 6.</small></span></div>
+          <div class="step"><b>3</b><span><strong>Свяжи устройства по коду или QR</strong><small>Код создаётся Host и действует ограниченное время.</small></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="settings-section" id="settings">
+      <div class="section-kicker">ИЗОБРАЖЕНИЕ И УПРАВЛЕНИЕ</div><div class="section-heading"><h2>Настрой под себя</h2><p>Параметры можно будет менять во время сеанса. Сейчас здесь доступен предварительный профиль.</p></div>
+      <div class="settings-grid">
+        <div class="setting-card"><div class="setting-title"><span>Частота кадров</span><b id="fpsValue">60 FPS</b></div><input id="fps" type="range" min="15" max="60" step="15" value="60"><div class="range-labels"><span>15 FPS</span><span>60 FPS</span></div></div>
+        <div class="setting-card"><div class="setting-title"><span>Качество изображения</span><b id="qualityValue">Высокое</b></div><input id="quality" type="range" min="1" max="3" step="1" value="3"><div class="range-labels"><span>Экономное</span><span>Максимальное</span></div></div>
+        <div class="setting-card"><div class="setting-title"><span>Режим экрана</span></div><div class="choice-row"><button class="choice active" data-mode="mirror">Дублирование</button><button class="choice" data-mode="extend">Расширение</button></div><p class="setting-note" id="modeNote">Повторяет изображение основного дисплея.</p></div>
+        <div class="setting-card"><div class="setting-title"><span>Управление с устройства</span></div><label class="switch-row"><span><strong>Мышь и клавиатура</strong><small>Передавать нажатия на ПК</small></span><input id="inputToggle" type="checkbox" checked><i class="switch"></i></label><p class="setting-note">Управление будет доступно после подключения Host.</p></div>
+      </div>
+      <p class="settings-footnote">Это локальные предпочтения интерфейса. Они пока не применяются к потоку: для этого требуется запущенный AirDesk Host.</p>
+    </section>
+
+    <section class="features-section" id="features"><div class="section-kicker">СОЗДАН ДЛЯ ЛОКАЛЬНОЙ СЕТИ</div><div class="section-heading"><h2>Не просто трансляция</h2><p>AirDesk проектируется как связка Windows-приложения и веб-клиента.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card"><span class="feature-icon">⌁</span><h3>Напрямую по Wi-Fi</h3><p>Передача внутри локальной сети. Видео не нужно отправлять через сторонний облачный сервер.</p></article>
+        <article class="feature-card"><span class="feature-icon">⌗</span><h3>Быстрое сопряжение</h3><p>Подключение по временному коду или QR вместо ручного ввода IP-адреса.</p></article>
+        <article class="feature-card"><span class="feature-icon">↗</span><h3>Второй рабочий стол</h3><p>Настоящее расширение рабочего пространства Windows через виртуальный дисплей.</p></article>
+        <article class="feature-card"><span class="feature-icon">⌘</span><h3>Обратное управление</h3><p>Используй сенсорный экран планшета как тачпад, мышь или клавиатуру компьютера.</p></article>
+      </div>
+    </section>
+
+    <section class="compat-section" id="compatibility"><div class="compat-copy"><div class="section-kicker">СОВМЕСТИМОСТЬ</div><h2>У каждого устройства<br>свои возможности.</h2><p>Мы не будем обещать функции, которые платформа не разрешает.</p></div><div class="compat-list">
+      <article><span class="platform-icon windows">▦</span><div><h3>Windows 10 / 11</h3><p>Роль отправителя. Для захвата, передачи изображения и системного ввода нужен AirDesk Host. Виртуальный монитор требует отдельного драйвера.</p></div><span class="compat-state">Host</span></article>
+      <article><span class="platform-icon android">◉</span><div><h3>Android</h3><p>Роль получателя через современный браузер. Можно добавить сайт на главный экран как PWA. Возможности зависят от браузера и версии Android.</p></div><span class="compat-state">Web / PWA</span></article>
+      <article><span class="platform-icon apple">●</span><div><h3>iPhone / iPad</h3><p>Получение потока возможно в Safari при совместимом способе передачи. iOS ограничивает фоновые процессы, системный ввод и установку драйверов — расширить экран iPad как системный монитор таким способом нельзя.</p></div><span class="compat-state limited">Ограничения</span></article>
+    </div></section>
+
+    <section class="cta-section" id="how"><div><div class="section-kicker">OPEN SOURCE · WINDOWS + WEB</div><h2>Больше пространства.<br>Меньше проводов.</h2><p>Следи за разработкой, сообщай об ошибках и помогай улучшать AirDesk.</p><a class="button button-primary" href="https://github.com/Nyawkz/AirDesk" target="_blank" rel="noreferrer">Открыть исходный код <span>↗</span></a></div><div class="cta-mark"><span class="brand-mark large"><i></i><i></i><i></i><i></i></span><span>AirDesk</span><small>YOUR SPACE, UNTETHERED.</small></div></section>
+  </main>
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark"><i></i><i></i><i></i><i></i></span><span>AirDesk</span></a><span>Open source project · MIT License</span><div><a href="https://github.com/Nyawkz/AirDesk">GitHub</a><a href="https://github.com/Nyawkz/AirDesk-Host/releases/latest">Host releases</a></div></footer>
+  <script src="./app.js"></script>
+</body></html>
