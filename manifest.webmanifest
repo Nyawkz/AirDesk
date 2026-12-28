@@ -1,0 +1,1 @@
+{"name":"AirDesk","short_name":"AirDesk","description":"Wireless display for your devices","start_url":"./","scope":"./","display":"standalone","background_color":"#090b10","theme_color":"#090b10","icons":[{"src":"./assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
